@@ -1,13 +1,11 @@
 import express from 'express';
 
+import { registerUser, loginUser  } from '../controller/AuthController.js';
+
 const router = express.Router();
 
-router.post('/register', (req, res) => {
-    console.log('Register request received with data:', req.body);
-});
+router.post('/register', registerUser);
 
-router.post('/login', (req, res) => {
-    console.log('Login request received with data:', req.body);
-});
+router.post('/login', loginUser);
 
 export default router;

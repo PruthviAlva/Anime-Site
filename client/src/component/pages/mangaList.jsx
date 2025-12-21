@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 // import api from '../api/api';
-import axios from "axios";
+import api from "../api/api";
 
 function AnimeList() {
   const [mangaist, setMangaList] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("https://api.mangadex.org/manga")
-      .then((response) => setMangaList(response.data.data));
+    api.get("/").then((response) => setMangaList(response.data.data));
   }, []);
 
   return (

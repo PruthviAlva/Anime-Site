@@ -1,11 +1,14 @@
 import { useState } from "react";
+import api from '../api/api';
 
 function Login() {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
 
-  const login = () => {
-    console.log("Logging in with", userName, password);
+  const login = async () => {
+    const res = await api.post("/auth/login", { userName, password });
+    localStorage.setItem("token", res.data.token);
+    alert("Login successful!");
   };
 
   return (
