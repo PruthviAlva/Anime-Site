@@ -4,15 +4,15 @@ import bcrypt from 'bcryptjs'; //Instead of 'bcrypt', we can use 'argon2'.
 //JWT (JSON Web Token) is a compact, secure token used to identify 
 //and authenticate users between frontend and backend.
 import jwt from 'jsonwebtoken'; // header + payload + secretKey
-import User from '../models/User.model.js';
+import User from '../models/User.js';
 
 const registerUser = async (req, res) => {
     try {
         //object destructuring
-        const { nmae, email, password } = req.body;
+        const { name, email, password } = req.body;
 
         //Basic validation
-        if (!nmae || !email || !password) {
+        if (!name || !email || !password) {
             return res.status(400).json({ message: 'Please provide all required fields.' });
         }
 
@@ -25,8 +25,8 @@ const registerUser = async (req, res) => {
         // 3️⃣ Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
         // 4️⃣ Create user (explicit fields only)
-        const userData = await User.create({
-            nmae,
+        const user = await User.create({
+            name,
             email,
             password: hashedPassword
         });
@@ -57,7 +57,7 @@ const loginUser = async (req, res) => {
             return res.status(400).json({ message: 'Please provide all required fields.' });
         }
 
-        const user = await User.finOne({ email: email });
+        const user = await User.findOne({ email: email });
         if (!user) return res.status(401).json({ message: 'Invalid credentials' });
 
         const isPasswordValid = await bcrypt.compare(password, user.password);
@@ -82,4 +82,4 @@ const loginUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser };
+export { registerUser, loginUser };
